@@ -37,6 +37,7 @@ dependencies {
     implementation("org.hibernate:hibernate-core:6.6.48.Final")
     // Source: https://mvnrepository.com/artifact/org.springframework/spring-orm
     implementation("org.springframework:spring-orm:7.0.7")
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
 }
 
 tasks.named('test') {
