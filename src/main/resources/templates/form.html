@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm</title>
+</head>
+<body>
+
+<h2>Thêm lịch khám</h2>
+
+<form th:action="@{/appointments/save}" th:object="${appointment}" method="post">
+
+    Tên:
+    <input type="text" th:field="*{patientName}">
+    <span th:errors="*{patientName}" style="color:red"></span>
+    <br>
+
+    SĐT:
+    <input type="text" th:field="*{phoneNumber}">
+    <span th:errors="*{phoneNumber}" style="color:red"></span>
+    <br>
+
+    Giờ khám:
+    <input type="time" th:field="*{appointmentTime}">
+    <span th:errors="*{appointmentTime}" style="color:red"></span>
+    <br>
+
+    Lý do:
+    <input type="text" th:field="*{reason}">
+    <span th:errors="*{reason}" style="color:red"></span>
+    <br>
+
+    <button type="submit">Lưu</button>
+</form>
+
+</body>
+</html>

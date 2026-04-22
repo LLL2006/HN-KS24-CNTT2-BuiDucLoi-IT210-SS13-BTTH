@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách</title>
+</head>
+<body>
+
+<h2>Danh sách chờ</h2>
+
+<a th:href="@{/appointments/add}">Thêm mới</a>
+
+<table border="1">
+    <tr>
+        <th>Tên</th>
+        <th>SĐT</th>
+        <th>Giờ</th>
+        <th>Lý do</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="a : ${list}">
+        <td th:text="${a.patientName}"></td>
+        <td th:text="${a.phoneNumber}"></td>
+        <td th:text="${a.appointmentTime}"></td>
+        <td th:text="${a.reason}"></td>
+        <td>
+            <a th:href="@{/appointments/call/{id}(id=${a.id})}">Gọi khám</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
